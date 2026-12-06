@@ -1,22 +1,24 @@
 # HATray
 
-En liten Windows-app i aktivitetsfältet (system tray) med upp till 4 knappar kopplade till Home Assistant.
+A small Windows system tray app with up to 4 buttons connected to Home Assistant.
 
-- Varje knapp får en egen ikon med sin siffra 1–4: **grön** = på, **grå** = av, **röd** = fel eller ingen anslutning.
-- **Vänsterklick** slår på eller av knappen.
-- **Högerklick** visar alla knappar, inställningar, "Starta med Windows" och Avsluta.
-- Varje knapp kan vara en **på/av-knapp** eller **endast indikering** (visar läget men går inte att växla).
-- Appen hämtar läget från Home Assistant med jämna mellanrum (5 sekunder som standard).
-- Fungerar med `input_boolean`, `switch`, `light`, `fan`, `binary_sensor` (indikering) med flera.
-- En enda liten exe-fil som inte kräver någon installation och använder .NET Framework 4.x, som redan finns i Windows 10 och 11.
+- Each button gets its own tray icon showing its number 1–4: **green** = on, **gray** = off, **red** = error or no connection.
+- **Left-click** turns the button on or off.
+- **Right-click** shows all buttons, settings, "Start with Windows" and Exit.
+- Each button can be an **on/off button** or **indicator only** (shows the state but cannot be toggled).
+- The app polls Home Assistant for state at a regular interval (every 5 seconds by default).
+- Works with `input_boolean`, `switch`, `light`, `fan`, `binary_sensor` (as indicator) and more.
+- A single small exe file with no installation required. It uses .NET Framework 4.x, which is already included in Windows 10 and 11.
 
-## Kom igång
+> The app's user interface is in Swedish.
 
-1. **Skapa en hjälpare i Home Assistant** (valfritt): Inställningar → Enheter och tjänster → Hjälpare → Skapa hjälpare → *Växla*.
-2. **Skapa en token:** Profil → Säkerhet → *Long-lived access tokens* → Skapa token.
-3. **Starta `HATray.exe`** och fyll i URL, token och entity ID för de knappar du vill använda. Tryck **Testa** och sedan **Spara**.
+## Getting started
 
-### Exempel på automation
+1. **Create a helper in Home Assistant** (optional): Settings → Devices & services → Helpers → Create helper → *Toggle*.
+2. **Create a token:** Profile → Security → *Long-lived access tokens* → Create token.
+3. **Start `HATray.exe`** and enter the URL, token and the entity ID of each button you want to use. Click **Testa** (Test), then **Spara** (Save).
+
+### Example automation
 
 ```yaml
 triggers:
@@ -26,17 +28,21 @@ triggers:
 actions:
   - action: light.turn_on
     target:
-      entity_id: light.vardagsrum
+      entity_id: light.living_room
 ```
 
-## Inställningar
+## Settings
 
-Inställningarna sparas i `%APPDATA%\HATray\config.ini`. Din token krypteras med Windows DPAPI och kan bara läsas av ditt Windows-konto på den datorn. Radera filen om du vill börja om från början.
+Settings are stored in `%APPDATA%\HATray\config.ini`. Your token is encrypted with Windows DPAPI and can only be read by your Windows account on that computer. Delete the file to start over from scratch.
 
-## Bygga själv
+## Building
 
 ```bat
 build.cmd
 ```
 
-`build.cmd` använder `csc.exe` från .NET Framework, som redan finns i Windows. Du behöver inte installera något SDK.
+`build.cmd` uses `csc.exe` from .NET Framework, which is already included in Windows. No SDK needs to be installed.
+
+## License
+
+[Apache License 2.0](LICENSE)
